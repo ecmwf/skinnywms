@@ -1,0 +1,26 @@
+[package]
+name = "skinnywms"
+repo = "ecmwf/skinnywms"
+visibility = "public"
+compiler-inputs = []
+ci-schedule = "47 1 * * *"
+ci-pre-commit = false
+
+[matrix.test]
+triggers = ["upstream-change", "rebuild-request"]
+
+[matrix.test.defaults]
+sccache = false
+job-script = "./.ci/test.sh.j2"
+runs-on = "ubuntu-latest"
+container = "eccr.ecmwf.int/public-ci-images/ubuntu24.04-base:latest"
+platform = "ubuntu-24.04"
+
+[[matrix.test.include]]
+python-version = "3.11"
+
+[[matrix.test.include]]
+python-version = "3.12"
+
+[[matrix.test.include]]
+python-version = "3.13"
